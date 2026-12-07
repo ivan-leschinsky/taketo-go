@@ -168,9 +168,9 @@ projects:
   defaults: { user: root }
   servers:
   - name: nvr              # `taketo-go nvr`, path home:nvr
-    host: 100.75.112.42
+    host: 10.0.0.10
   - aliases: [syno, s]     # name = syno
-    host: 192.168.1.235
+    host: 10.0.0.20
 ```
 
 A server without `alias`/`aliases` answers to its `name`, unless an earlier

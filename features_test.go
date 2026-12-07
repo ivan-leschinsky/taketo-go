@@ -229,9 +229,9 @@ func TestFewerNames(t *testing.T) {
     defaults: { user: root }
     servers:
       - name: nvr                 # name only -> also the alias
-        host: 100.75.112.42
+        host: 10.0.0.10
       - aliases: [syno, s]        # aliases only -> name = first alias
-        host: 192.168.1.235
+        host: 10.0.0.20
         targets:
           - { name: logs, location: /var/log }   # target name -> alias
       - name: web                 # explicit alias wins, name is not claimed
@@ -241,7 +241,7 @@ func TestFewerNames(t *testing.T) {
 	p := writeTempConfig(t, cfg)
 	loadConfig(p)
 
-	if s := findServer("nvr"); s == nil || s.Host != "100.75.112.42" {
+	if s := findServer("nvr"); s == nil || s.Host != "10.0.0.10" {
 		t.Fatalf("name-only server not reachable by its name: %+v", s)
 	}
 	if s := findServer("s"); s == nil || s.Name != "syno" {
